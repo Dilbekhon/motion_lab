@@ -105,3 +105,62 @@ The insertItem and removeItem logic remains similar.
 
 Clear all removes items sequentially with an
 80 millisecond delay between removals.
+
+## Final Checkpoint Questions
+
+### 1. Explicit animation frame
+
+The screen refresh triggers a Ticker.
+The Ticker updates the AnimationController.
+CurvedAnimation transforms its linear progress.
+RotationTransition applies the resulting rotation.
+The render object updates the visual transformation.
+
+The controller, curve and RotationTransition are
+configured in lib/demos/explicit_demo.dart.
+The ticker and render object are managed by Flutter.
+
+### 2. Implicit versus explicit animations
+
+ImplicitDemo uses implicit animation because only
+the target values need to change.
+
+ExplicitDemo uses AnimationController because the
+user needs forward, reverse, repeat, stop and
+slider-based control.
+
+Explicit animation is preferable when precise
+playback control is required.
+
+### 3. Tween and Curve
+
+A Tween defines the beginning and ending values.
+A Curve defines how progress changes over time.
+
+For a tween from 100 to 200, the halfway value
+with Curves.linear is 150.
+
+With Curves.easeIn, it is smaller than 150
+because the animation starts slowly.
+
+### 4. Hero and AnimatedList
+
+Hero requires matching tags on separate routes.
+Without matching tags, the shared-element flight
+does not occur.
+
+AnimatedList requires its internal item count and
+the data list to remain synchronized.
+
+Incorrect indexes or counts can produce incorrect
+items or range errors.
+
+### 5. AnimationController disposal and vsync
+
+AnimationController must be disposed to release
+its ticker and prevent resource leaks and
+active-ticker assertions.
+
+The vsync argument provides a ticker synchronized
+with display frames and allows Flutter to mute
+animation ticks when appropriate.
