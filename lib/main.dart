@@ -1,0 +1,74 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart' show timeDilation;
+
+void main() {
+  timeDilation = 1.0;
+  runApp(const MotionLabApp());
+}
+
+class MotionLabApp extends StatelessWidget {
+  const MotionLabApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Motion Lab',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorSchemeSeed: Colors.teal,
+        useMaterial3: true,
+      ),
+      home: const HomeScreen(),
+    );
+  }
+}
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  static const demos = [
+    '1 · Tween',
+    '2 · Physics',
+    '3 · Pre-canned',
+    '4 · Implicit',
+    '5 · Explicit',
+    '6 · Custom',
+    '7 · Lottie / Rive',
+    '8 · Shared element',
+    '9 · Staggered',
+    '10 · Animated list',
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Motion Lab'),
+      ),
+      body: ListView.separated(
+        itemCount: demos.length,
+        separatorBuilder: (_, _) => const Divider(height: 1),
+        itemBuilder: (context, index) {
+          return ListTile(
+            title: Text(demos[index]),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => Scaffold(
+                    appBar: AppBar(
+                      title: Text(demos[index]),
+                    ),
+                    body: const Center(
+                      child: Text('Coming soon'),
+                    ),
+                  ),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
