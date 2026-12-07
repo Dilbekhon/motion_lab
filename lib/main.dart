@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show timeDilation;
 
+import 'demos/tween_demo.dart';
+import 'demos/implicit_demo.dart';
+import 'demos/explicit_demo.dart';
+import 'demos/staggered_demo.dart';
+import 'demos/physics_demo.dart';
+
 void main() {
   timeDilation = 1.0;
   runApp(const MotionLabApp());
@@ -14,10 +20,7 @@ class MotionLabApp extends StatelessWidget {
     return MaterialApp(
       title: 'Motion Lab',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorSchemeSeed: Colors.teal,
-        useMaterial3: true,
-      ),
+      theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
       home: const HomeScreen(),
     );
   }
@@ -39,12 +42,30 @@ class HomeScreen extends StatelessWidget {
     '10 · Animated list',
   ];
 
+  Widget demoScreen(int index) {
+    switch (index) {
+      case 0:
+        return const TweenDemo();
+      case 1:
+        return const PhysicsDemo();
+      case 3:
+        return const ImplicitDemo();
+      case 4:
+        return const ExplicitDemo();
+      case 8:
+        return const StaggeredDemo();
+      default:
+        return Scaffold(
+          appBar: AppBar(title: Text(demos[index])),
+          body: const Center(child: Text('Coming soon')),
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Motion Lab'),
-      ),
+      appBar: AppBar(title: const Text('Motion Lab')),
       body: ListView.separated(
         itemCount: demos.length,
         separatorBuilder: (_, _) => const Divider(height: 1),
@@ -53,17 +74,9 @@ class HomeScreen extends StatelessWidget {
             title: Text(demos[index]),
             trailing: const Icon(Icons.chevron_right),
             onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => Scaffold(
-                    appBar: AppBar(
-                      title: Text(demos[index]),
-                    ),
-                    body: const Center(
-                      child: Text('Coming soon'),
-                    ),
-                  ),
-                ),
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => demoScreen(index)),
               );
             },
           );

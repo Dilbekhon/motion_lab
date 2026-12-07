@@ -11,3 +11,54 @@
 
 3. Setting timeDilation to 5.0 slows the built-in
    navigation transition between screens.
+
+## Part 3 - Explicit, Staggered and Physics
+
+### Question 1
+If AnimationController.dispose() is removed while
+the controller is repeating, Flutter reports that
+the State was disposed with an active Ticker.
+The error is caused by disposing the State without
+first disposing its AnimationController.
+
+### Question 2
+Damping of 12 produces an oscillating spring
+with overshoot. Damping of 30 produces a slower,
+non-oscillating return.
+
+Critical damping:
+c = 2 * sqrt(stiffness * mass)
+c = 2 * sqrt(180 * 1)
+c = approximately 26.83
+
+Critical damping prevents overshoot when released
+from rest.
+
+### Question 3
+Width and border radius overlap between 0.5 and 0.6.
+Border radius and colour overlap between 0.75 and 0.8.
+
+Non-overlapping intervals:
+Opacity: 0.00 - 0.25
+Width:   0.25 - 0.50
+Radius:  0.50 - 0.75
+Colour:  0.75 - 1.00
+
+### Question 4
+AnimatedBuilder rebuilds only the widget subtree
+that depends on the animation. Calling setState
+inside a controller listener rebuilds the State's
+widget subtree every frame.
+
+### T8 - AnimationController
+The slider directly controls the animation value.
+The status listener reports the animation status.
+
+### T9 - Staggered entrance
+Five list items use different intervals on one
+AnimationController to create a sequential entrance.
+
+### T10 - Physics
+SpringSimulation creates spring motion, while
+GravitySimulation models acceleration due to gravity.
+All controllers are disposed when the screen closes.
