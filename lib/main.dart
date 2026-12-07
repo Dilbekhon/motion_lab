@@ -1,3 +1,7 @@
+import 'demos/hero_demo.dart';
+import 'demos/precanned_demo.dart';
+import 'demos/animated_list_demo.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show timeDilation;
 
@@ -44,6 +48,13 @@ class HomeScreen extends StatelessWidget {
 
   Widget demoScreen(int index) {
     switch (index) {
+      case 2:
+        return const PrecannedDemo();
+      case 7:
+        return const HeroDemo();
+      case 9:
+        return const AnimatedListDemo();
+
       case 0:
         return const TweenDemo();
       case 1:

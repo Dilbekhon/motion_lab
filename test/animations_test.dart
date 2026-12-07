@@ -1,3 +1,5 @@
+import 'package:motion_lab/demos/hero_demo.dart';
+import 'package:motion_lab/demos/animated_list_demo.dart';
 import 'package:motion_lab/demos/explicit_demo.dart';
 import 'package:motion_lab/demos/staggered_demo.dart';
 import 'package:flutter/material.dart';
@@ -69,5 +71,48 @@ void main() {
     final box = find.byKey(const ValueKey('staggered-box'));
 
     expect(tester.getSize(box).width, 200);
+  });
+
+  testWidgets('Animated list inserts and removes items', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: AnimatedListDemo()));
+
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 150));
+
+    expect(find.text('Item 4'), findsOneWidget);
+
+    await tester.pumpAndSettle();
+
+    final row = find.ancestor(
+      of: find.text('Item 4'),
+      matching: find.byType(ListTile),
+    );
+
+    await tester.tap(
+      find.descendant(of: row, matching: find.byIcon(Icons.close)),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text('Item 4'), findsNothing);
+  });
+
+  testWidgets('Hero opens the first detail screen', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: HeroDemo()));
+
+    await tester.tap(
+      find.byWidgetPredicate(
+        (widget) => widget is Hero && widget.tag == 'box-0',
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text('box-0'), findsOneWidget);
   });
 }

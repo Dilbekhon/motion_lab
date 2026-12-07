@@ -62,3 +62,46 @@ AnimationController to create a sequential entrance.
 SpringSimulation creates spring motion, while
 GravitySimulation models acceleration due to gravity.
 All controllers are disposed when the screen closes.
+
+## Part 4 - Hero, Material Motion and Animated Lists
+
+### Question 1
+Two Heroes with the same tag on one route cause
+a duplicate Hero tag assertion during navigation.
+Each Hero tag must be unique within its route.
+
+### Question 2
+AnimatedList.removeItem needs a builder because
+the removed item must remain visible while its
+exit animation plays, even though it has already
+been removed from the data list.
+
+### Question 3
+SharedAxisTransition communicates a spatial or
+sequential relationship between screens.
+FadeThroughTransition is used for unrelated content.
+
+### Question 4
+FadeThroughTransition is used between Inbox and
+Starred tabs. SharedAxisTransition is used between
+the three sequential onboarding screens.
+
+### T12 - Hero
+Matching Hero tags connect widgets across routes.
+ClipRRect preserves rounded corners. A transparent
+Material preserves the label's material text context.
+
+### T13 - Material Motion
+OpenContainer animates a message into its detail page.
+FadeScaleTransitionConfiguration animates a dialog.
+SharedAxisTransition animates onboarding steps.
+
+### T14 - AnimatedGrid
+AnimatedGrid uses AnimatedGridState instead of
+AnimatedListState and requires a gridDelegate.
+The two-column layout uses
+SliverGridDelegateWithFixedCrossAxisCount.
+The insertItem and removeItem logic remains similar.
+
+Clear all removes items sequentially with an
+80 millisecond delay between removals.
